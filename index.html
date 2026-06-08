@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>هيكلة مشروع نظام خدمات المكلفين الضريبيين</title>
+    <!-- Google Fonts: Tajawal -->
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar" id="sidebar">
+            <div class="logo-container">
+                <img src="images/TaxLogo.png" alt="شعار النظام" class="logo">
+                <h2 class="app-name">نظام المكلفين</h2>
+            </div>
+            
+            <nav class="nav-menu">
+                <a href="#overview" class="nav-link active"><i class="fas fa-layer-group"></i> نظرة عامة</a>
+                <a href="#structure" class="nav-link"><i class="fas fa-folder-tree"></i> الهيكل الكامل</a>
+                <a href="#domain" class="nav-link"><i class="fas fa-bullseye"></i> 1. طبقة النطاق</a>
+                <a href="#application" class="nav-link"><i class="fas fa-cogs"></i> 2. طبقة التطبيق</a>
+                <a href="#infrastructure" class="nav-link"><i class="fas fa-database"></i> 3. البنية التحتية</a>
+                <a href="#http" class="nav-link"><i class="fas fa-network-wired"></i> 4. طبقة HTTP</a>
+                <a href="#database" class="nav-link"><i class="fas fa-table"></i> قاعدة البيانات</a>
+                <a href="#routes" class="nav-link"><i class="fas fa-route"></i> مسارات API</a>
+                <a href="#config" class="nav-link"><i class="fas fa-sliders-h"></i> الإعدادات والتكوين</a>
+                <a href="#workflow" class="nav-link"><i class="fas fa-project-diagram"></i> سير العمل</a>
+                <a href="#roles" class="nav-link"><i class="fas fa-user-shield"></i> الأدوار</a>
+                <a href="#packages" class="nav-link"><i class="fas fa-box-open"></i> الحزم الخارجية</a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Mobile Header Trigger -->
+            <div class="mobile-header">
+                <div class="mobile-logo">
+                    <img src="images/TaxLogo.png" alt="شعار النظام">
+                    <span>نظام المكلفين</span>
+                </div>
+                <button class="mobile-toggle" id="mobileToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+
+            <!-- Header -->
+            <header class="top-header">
+                <div class="header-title">
+                    <h1>🗂️ هيكلة مشروع نظام خدمات المكلفين الضريبيين</h1>
+                    <p class="subtitle">Taxpayer Services System — Project Structure</p>
+                </div>
+                <div class="tech-stack">
+                    <span class="badge"><i class="fab fa-laravel"></i> Laravel 11</span>
+                    <span class="badge"><i class="fab fa-php"></i> PHP</span>
+                    <span class="badge"><i class="fas fa-database"></i> SQLite</span>
+                    <span class="badge"><i class="fas fa-shield-alt"></i> Sanctum</span>
+                    <span class="badge"><i class="fas fa-cube"></i> Clean Architecture</span>
+                </div>
+            </header>
+
+            <div class="content-wrapper">
+                
+                <!-- Section 1: Overview -->
+                <section id="overview" class="section-card">
+                    <div class="section-header">
+                        <h2><span class="icon">📐</span> نظرة عامة على المعمارية</h2>
+                    </div>
+                    <div class="section-body">
+                        <p>المشروع يتبع <strong class="highlight">Clean Architecture</strong> (المعمارية النظيفة) المقسّمة إلى 4 طبقات رئيسية داخل مجلد <code>app/</code>:</p>
+                        <div class="code-block">
+<pre><code>app/
+├── Domain/          ← قلب النظام (الكيانات + عقود المستودعات)
+├── Application/     ← منطق الأعمال (Use Cases + DTOs)
+├── Infrastructure/  ← التنفيذ الفعلي (Eloquent Models + Repositories)
+└── Http/            ← واجهة API (Controllers + Middleware + Resources)</code></pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 2: Structure -->
+                <section id="structure" class="section-card">
+                    <div class="section-header">
+                        <h2><span class="icon">🌳</span> الهيكل الكامل للمشروع</h2>
+                    </div>
+                    <div class="section-body">
+                        <div class="code-block">
+<pre><code>Archive_Files_Taxpayer_Services/
+│
+├── 📁 app/                          ← الكود الأساسي للتطبيق
+│   ├── 📁 Domain/                   ← طبقة النطاق (الأعمال)
+│   ├── 📁 Application/              ← طبقة التطبيق (حالات الاستخدام)
+│   ├── 📁 Infrastructure/           ← طبقة البنية التحتية
+│   ├── 📁 Http/                     ← طبقة العرض (API)
+│   ├── 📁 Models/                   ← نموذج User الافتراضي
+│   └── 📁 Providers/               ← مزودو الخدمات
+│
+├── 📁 database/                     ← قاعدة البيانات
+│   ├── 📁 migrations/              ← ملفات إنشاء الجداول
+│   ├── 📁 factories/               ← مصانع بيانات التجربة
+│   └── 📁 seeders/                 ← بذور البيانات الأولية
+│
+├── 📁 routes/                       ← ملفات التوجيه
+│   ├── api.php                     ← مسارات API الرئيسية
+│   ├── 📁 api/                     ← مسارات API مقسّمة
+│   ├── web.php                     ← مسارات الويب
+│   └── console.php                 ← أوامر Artisan
+│
+├── 📁 config/                       ← إعدادات التطبيق
+├── 📁 public/                       ← الملفات العامة (index.php)
+├── 📁 resources/                    ← موارد الواجهة (Views, Lang)
+├── 📁 storage/                      ← التخزين (Logs, Uploads)
+├── 📁 tests/                        ← اختبارات الوحدات والتكامل
+├── 📁 specs/                        ← مواصفات المشروع
+│
+├── .env                             ← إعدادات البيئة (DB, Mail, SMS)
+├── composer.json                    ← تبعيات PHP
+├── artisan                          ← أداة سطر الأوامر
+└── README.md                        ← توثيق المشروع</code></pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 3: Domain Layer -->
+                <section id="domain" class="section-card border-top-accent">
+                    <div class="section-header">
+                        <h2><span class="icon">🔵</span> 1. طبقة النطاق — <code>app/Domain/</code></h2>
+                    </div>
+                    <div class="section-body">
+                        <div class="info-alert">
+                            <i class="fas fa-info-circle"></i>
+                            <div>
+                                <strong>الغرض:</strong> تعريف قواعد الأعمال بدون أي اعتماد على frameworks أو قواعد بيانات.
+                            </div>
+                        </div>
+                        <p>كل وحدة تجارية لها مجلد مستقل يحتوي على:</p>
+                        <ul class="styled-list">
+                            <li><code>Entities/</code> ← كيان الأعمال (Data Object)</li>
+                            <li><code>Repositories/</code> ← <strong>واجهة عقد</strong> (Interface) للمستودع</li>
+                        </ul>
+                        
+                        <h3>الوحدات الموجودة:</h3>
+                        <div class="table-responsive">
+                            <table class="styled-table">
+                                <thead>
+                                    <tr>
+                                        <th>المجلد</th>
+                                        <th>الوصف</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr><td><code>User/</code></td><td>إدارة المستخدمين (أدمن)</td></tr>
+                                    <tr><td><code>TaxPayer/</code></td><td>المكلف الضريبي</td></tr>
+                                    <tr><td><code>TaxCollector/</code></td><td>محصّل الضرائب</td></tr>
+                                    <tr><td><code>File/</code></td><td>ملف المكلف الضريبي</td></tr>
+                                    <tr><td><code>FileMovement/</code></td><td>حركة الملف بين الأقسام</td></tr>
+                                    <tr><td><code>FileStatus/</code></td><td>حالة الملف (مفتوح/مغلق/...)</td></tr>
+                                    <tr><td><code>Request/</code></td><td>طلبات المكلفين</td></tr>
+                                    <tr><td><code>Department/</code></td><td>الأقسام الإدارية</td></tr>
+                                    <tr><td><code>Region/</code></td><td>المناطق الجغرافية</td></tr>
+                                    <tr><td><code>District/</code></td><td>المديريات</td></tr>
+                                    <tr><td><code>Address/</code></td><td>عناوين المكلفين</td></tr>
+                                    <tr><td><code>Company/</code></td><td>الشركات التجارية</td></tr>
+                                    <tr><td><code>CharitableCompany/</code></td><td>الشركات الخيرية</td></tr>
+                                    <tr><td><code>TaxInformation/</code></td><td>المعلومات الضريبية</td></tr>
+                                    <tr><td><code>TaxType/</code></td><td>أنواع الضرائب</td></tr>
+                                    <tr><td><code>ActivityLog/</code></td><td>سجل النشاطات</td></tr>
+                                    <tr><td><code>Activity_Type/</code></td><td>أنواع النشاطات</td></tr>
+                                    <tr><td><code>Notification/</code></td><td>الإشعارات</td></tr>
+                                    <tr><td><code>PaymentType/</code></td><td>أنواع الدفع</td></tr>
+                                    <tr><td><code>Attachment/</code></td><td>المرفقات</td></tr>
+                                    <tr><td><code>RecyclePin/</code></td><td>سلة المحذوفات</td></tr>
+                                    <tr><td><code>ResetPassword/</code></td><td>إعادة تعيين كلمة المرور</td></tr>
+                                    <tr><td><code>JobType/</code></td><td>أنواع الوظائف</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 4: Application Layer -->
+                <section id="application" class="section-card border-top-accent">
+                    <div class="section-header">
+                        <h2><span class="icon">🟢</span> 2. طبقة التطبيق — <code>app/Application/</code></h2>
+                    </div>
+                    <div class="section-body">
+                        <div class="info-alert">
+                            <i class="fas fa-info-circle"></i>
+                            <div>
+                                <strong>الغرض:</strong> تنفيذ <strong>حالات الاستخدام (Use Cases)</strong> — كل عملية تجارية لها Use Case مستقل.
+                            </div>
+                        </div>
+                        <p>كل وحدة تحتوي على:</p>
+                        <ul class="styled-list">
+                            <li><code>UseCases/</code> ← كلاسات Use Case (منطق العملية)</li>
+                            <li><code>DTOs/</code> ← كائنات نقل البيانات (Data Transfer Objects)</li>
+                        </ul>
+                        
+                        <h3>مثال — وحدة <code>File/</code>:</h3>
+                        <div class="table-responsive">
+                            <table class="styled-table">
+                                <thead>
+                                    <tr>
+                                        <th>الملف</th>
+                                        <th>الوصف</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr><td><code>CreateFileUseCase.php</code></td><td>إنشاء ملف مكلف جديد</td></tr>
+                                    <tr><td><code>UpdateFileUseCase.php</code></td><td>تعديل ملف مكلف</td></tr>
+                                    <tr><td><code>DeleteFileUseCase.php</code></td><td>حذف ملف</td></tr>
+                                    <tr><td><code>FindFileByIdUseCase.php</code></td><td>البحث عن ملف بالمعرّف</td></tr>
+                                    <tr><td><code>ListFilesUseCase.php</code></td><td>عرض قائمة الملفات</td></tr>
+                                    <tr><td><code>GenerateFileReportUseCase.php</code></td><td>توليد تقرير PDF لملف واحد</td></tr>
+                                    <tr><td><code>GenerateBulkFilesReportUseCase.php</code></td><td>توليد تقرير PDF جماعي</td></tr>
+                                    <tr><td><code>CountFilesUseCase.php</code></td><td>عدد الملفات الكلي</td></tr>
+                                    <tr><td><code>CountFilesByTypeUseCase.php</code></td><td>عدد الملفات حسب النوع</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <h3>خدمات مشتركة — <code>Application/Services/</code>:</h3>
+                        <div class="table-responsive">
+                            <table class="styled-table">
+                                <thead>
+                                    <tr>
+                                        <th>الملف</th>
+                                        <th>الوصف</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr><td><code>ActivityLogService.php</code></td><td>خدمة تسجيل كل النشاطات تلقائياً في النظام</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 5: Infrastructure Layer -->
+                <section id="infrastructure" class="section-card border-top-accent">
+                    <div class="section-header">
+                        <h2><span class="icon">🟡</span> 3. طبقة البنية التحتية — <code>app/Infrastructure/</code></h2>
+                    </div>
+                    <div class="section-body">
+                        <div class="info-alert">
+                            <i class="fas fa-info-circle"></i>
+                            <div>
+                                <strong>الغرض:</strong> التنفيذ الفعلي للتعامل مع قاعدة البيانات عبر <strong>Eloquent ORM</strong>.
+                            </div>
+                        </div>
+                        <div class="code-block">
+<pre><code>Infrastructure/
+└── Persistence/
+    └── Eloquent/
+        ├── Models/         ← Eloquent Models
+        ├── Repositories/   ← تنفيذ Repository Interfaces
+        └── Traits/         ← Traits مشتركة</code></pre>
+                        </div>
+                        
+                        <h3>Eloquent Models — <code>Models/</code>:</h3>
+                        <div class="table-responsive">
+                            <table class="styled-table">
+                                <thead>
+                                    <tr>
+                                        <th>الملف</th>
+                                        <th>الجدول</th>
+                                        <th>الوصف</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr><td><code>UserModel.php</code></td><td><code>users</code></td><td>المستخدمون الإداريون</td></tr>
+                                    <tr><td><code>TaxpayerModel.php</code></td><td><code>tax_payers</code></td><td>المكلفون الضريبيون</td></tr>
+                                    <tr><td><code>TaxCollectorModel.php</code></td><td><code>tax_collectors</code></td><td>محصّلو الضرائب</td></tr>
+                                    <tr><td><code>FileModel.php</code></td><td><code>files</code></td><td>ملفات المكلفين</td></tr>
+                                    <tr><td><code>FileMovementModel.php</code></td><td><code>file_movements</code></td><td>حركات الملف</td></tr>
+                                    <tr><td><code>FileStatusModel.php</code></td><td><code>file_status</code></td><td>حالات الملف</td></tr>
+                                    <tr><td><code>RequestModel.php</code></td><td><code>requests</code></td><td>طلبات المكلفين</td></tr>
+                                    <tr><td><code>DepartmentModel.php</code></td><td><code>departments</code></td><td>الأقسام</td></tr>
+                                    <tr><td><code>RegionModel.php</code></td><td><code>regions</code></td><td>المناطق</td></tr>
+                                    <tr><td><code>DistrictModel.php</code></td><td><code>districts</code></td><td>المديريات</td></tr>
+                                    <tr><td><code>AddressModel.php</code></td><td><code>addresses</code></td><td>العناوين</td></tr>
+                                    <tr><td><code>CompanyModel.php</code></td><td><code>companies</code></td><td>الشركات</td></tr>
+                                    <tr><td><code>CharitableCompanyModel.php</code></td><td><code>charitable_companies</code></td><td>الشركات الخيرية</td></tr>
+                                    <tr><td><code>TaxInformationModel.php</code></td><td><code>tax_informations</code></td><td>المعلومات الضريبية</td></tr>
+                                    <tr><td><code>TaxTypeModel.php</code></td><td><code>tax_types</code></td><td>أنواع الضرائب</td></tr>
+                                    <tr><td><code>ActivityTypeModel.php</code></td><td><code>activity_types</code></td><td>أنواع النشاطات</td></tr>
+                                    <tr><td><code>NotificationModel.php</code></td><td><code>notifications</code></td><td>الإشعارات</td></tr>
+                                    <tr><td><code>PaymentTypeModel.php</code></td><td><code>payment_types</code></td><td>أنواع الدفع</td></tr>
+                                    <tr><td><code>AttachmentFileModel.php</code></td><td><code>attachments</code></td><td>المرفقات</td></tr>
+                                    <tr><td><code>RecyclePinModel.php</code></td><td><code>recycle_pin</code></td><td>سلة المحذوفات</td></tr>
+                                    <tr><td><code>ResetPasswordModel.php</code></td><td><code>reset_password</code></td><td>رموز إعادة الضبط</td></tr>
+                                    <tr><td><code>JobTypeModel.php</code></td><td><code>job_types</code></td><td>أنواع الوظائف</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <h3>Repositories (التنفيذ):</h3>
+                        <p>25 Repository تنفّذ الـ Interfaces المعرّفة في Domain، أبرزها:</p>
+                        <div class="table-responsive">
+                            <table class="styled-table">
+                                <thead>
+                                    <tr>
+                                        <th>الملف</th>
+                                        <th>الوصف</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr><td><code>FileRepository.php</code></td><td>عمليات CRUD الكاملة للملفات</td></tr>
+                                    <tr><td><code>FileMovementRepository.php</code></td><td>منطق تحريك الملف + الإحصاءات</td></tr>
+                                    <tr><td><code>TaxPayerRepository.php</code></td><td>إدارة المكلفين</td></tr>
+                                    <tr><td><code>TaxPayerRequestRepository.php</code></td><td>طلبات المكلفين + المراجعة</td></tr>
+                                    <tr><td><code>UserRepository.php</code></td><td>إدارة المستخدمين + RBAC</td></tr>
+                                    <tr><td><code>NotificationRepository.php</code></td><td>إرسال الإشعارات + SMS</td></tr>
+                                    <tr><td><code>RecyclePinRepository.php</code></td><td>الاسترجاع من سلة المحذوفات</td></tr>
+                                    <tr><td><code>AttachmentRepository.php</code></td><td>رفع وإدارة المرفقات</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 6: HTTP Layer -->
+                <section id="http" class="section-card border-top-accent">
+                    <div class="section-header">
+                        <h2><span class="icon">🔴</span> 4. طبقة HTTP — <code>app/Http/</code></h2>
+                    </div>
+                    <div class="section-body">
+                        <div class="info-alert">
+                            <i class="fas fa-info-circle"></i>
+                            <div>
+                                <strong>الغرض:</strong> استقبال طلبات API وإرسال الاستجابات.
+                            </div>
+                        </div>
+                        <div class="code-block">
+<pre><code>Http/
+├── Controllers/
+│   └── Api/          ← 26 Controller
+├── Middleware/       ← حماية المسارات
+├── Requests/         ← التحقق من صحة البيانات
+├── Resources/        ← تنسيق استجابات JSON
+└── Responses/        ← كلاسات الاستجابات القياسية</code></pre>
+                        </div>
+                        
+                        <h3>Controllers الرئيسية:</h3>
+                        <div class="table-responsive">
+                            <table class="styled-table grid-2-col">
+                                <tbody>
+                                    <tr><td><code>AuthController.php</code></td><td>تسجيل الدخول/الخروج + التحقق</td></tr>
+                                    <tr><td><code>FileController.php</code></td><td>إدارة ملفات المكلفين + توليد التقارير</td></tr>
+                                    <tr><td><code>FileMovementController.php</code></td><td>تحريك الملفات بين الأقسام</td></tr>
+                                    <tr><td><code>RequestController.php</code></td><td>إدارة طلبات المكلفين</td></tr>
+                                    <tr><td><code>TaxPayerController.php</code></td><td>إدارة حسابات المكلفين</td></tr>
+                                    <tr><td><code>TaxCollectorController.php</code></td><td>إدارة محصّلي الضرائب</td></tr>
+                                    <tr><td><code>UserController.php</code></td><td>إدارة المستخدمين الإداريين</td></tr>
+                                    <tr><td><code>StatisticsController.php</code></td><td>الإحصاءات والتقارير</td></tr>
+                                    <tr><td><code>NotificationController.php</code></td><td>إدارة الإشعارات</td></tr>
+                                    <tr><td><code>RecyclePinController.php</code></td><td>سلة المحذوفات والاسترجاع</td></tr>
+                                    <tr><td><code>DepartmentController.php</code></td><td>إدارة الأقسام</td></tr>
+                                    <tr><td><code>RegionController.php</code></td><td>إدارة المناطق</td></tr>
+                                    <tr><td><code>DistrictController.php</code></td><td>إدارة المديريات</td></tr>
+                                    <tr><td><code>CompanyController.php</code></td><td>إدارة الشركات</td></tr>
+                                    <tr><td><code>CharitableCompanyController.php</code></td><td>إدارة الشركات الخيرية</td></tr>
+                                    <tr><td><code>TaxInformationController.php</code></td><td>المعلومات الضريبية</td></tr>
+                                    <tr><td><code>AttachmentController.php</code></td><td>رفع وتنزيل المرفقات</td></tr>
+                                    <tr><td><code>ResetPasswordController.php</code></td><td>إعادة تعيين كلمة المرور</td></tr>
+                                    <tr><td><code>ActivityLogController.php</code></td><td>عرض سجل النشاطات</td></tr>
+                                    <tr><td><code>ActivityTypeController.php</code></td><td>أنواع النشاطات</td></tr>
+                                    <tr><td><code>AddressController.php</code></td><td>إدارة العناوين</td></tr>
+                                    <tr><td><code>JobTypeController.php</code></td><td>أنواع الوظائف</td></tr>
+                                    <tr><td><code>PaymentTypeController.php</code></td><td>أنواع الدفع</td></tr>
+                                    <tr><td><code>TaxTypeController.php</code></td><td>أنواع الضرائب</td></tr>
+                                    <tr><td><code>FileStatusController.php</code></td><td>حالات الملفات</td></tr>
+                                    <tr><td><code>TaxPayerMobileController.php</code></td><td>تطبيق الجوال للمكلف</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <h3>Middleware:</h3>
+                        <div class="table-responsive">
+                            <table class="styled-table">
+                                <thead>
+                                    <tr>
+                                        <th>الملف</th>
+                                        <th>الوصف</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr><td><code>appUsersMiddleware.php</code></td><td>نظام RBAC — التحقق من الأدوار والصلاحيات</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 7: Database -->
+                <section id="database" class="section-card">
+                    <div class="section-header">
+                        <h2><span class="icon">🗄️</span> قاعدة البيانات — <code>database/</code></h2>
+                    </div>
+                    <div class="section-body">
+                        <h3>الجداول الرئيسية (27 Migration):</h3>
+                        <div class="code-block">
+<pre><code>users                  ← المستخدمون الإداريون
+app_users              ← المكلفون + المحصّلون (جدول موحد)
+tax_payers             ← بيانات المكلفين التفصيلية
+tax_collectors         ← بيانات المحصّلين
+files                  ← ملفات المكلفين الضريبية
+file_movements         ← سجل حركة كل ملف
+file_status            ← حالات الملف
+requests               ← طلبات المكلفين
+departments            ← الأقسام الإدارية
+regions                ← المناطق الجغرافية
+districts              ← المديريات
+addresses              ← عناوين المكلفين
+companies              ← الشركات التجارية
+charitable_companies   ← الشركات الخيرية
+tax_informations       ← المعلومات الضريبية
+tax_types              ← أنواع الضرائب
+activity_types         ← أنواع النشاطات
+activity_log           ← سجل كل النشاطات
+notifications          ← الإشعارات
+payment_types          ← أنواع الدفع
+attachments            ← المرفقات
+recycle_pin            ← سلة المحذوفات (Soft Archive)
+reset_password         ← رموز إعادة تعيين كلمة المرور
+job_types              ← أنواع الوظائف
+personal_access_tokens ← رموز Sanctum
+cache / jobs           ← جداول النظام</code></pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 8: Routes -->
+                <section id="routes" class="section-card">
+                    <div class="section-header">
+                        <h2><span class="icon">🛣️</span> مسارات API — <code>routes/</code></h2>
+                    </div>
+                    <div class="section-body">
+                        <div class="table-responsive">
+                            <table class="styled-table">
+                                <thead>
+                                    <tr>
+                                        <th>الملف</th>
+                                        <th>الوصف</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr><td><code>api.php</code></td><td>ملف التوجيه الرئيسي — يعرّف جميع مجموعات الـ API</td></tr>
+                                    <tr><td><code>api/</code></td><td>مسارات مقسّمة حسب الوحدات</td></tr>
+                                    <tr><td><code>web.php</code></td><td>مسارات الصفحات الثابتة</td></tr>
+                                    <tr><td><code>console.php</code></td><td>أوامر Artisan المجدوَلة</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 9: Config -->
+                <section id="config" class="section-card">
+                    <div class="section-header">
+                        <h2><span class="icon">⚙️</span> الإعدادات والتكوين</h2>
+                    </div>
+                    <div class="section-body">
+                        <div class="table-responsive">
+                            <table class="styled-table">
+                                <thead>
+                                    <tr>
+                                        <th>الملف</th>
+                                        <th>الوصف</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr><td><code>.env</code></td><td>متغيرات البيئة (DB_CONNECTION, SMS_KEY, ...)</td></tr>
+                                    <tr><td><code>AppServiceProvider.php</code></td><td>ربط الـ Interfaces بالـ Implementations (Dependency Injection)</td></tr>
+                                    <tr><td><code>composer.json</code></td><td>تبعيات المشروع (Laravel, Sanctum, DomPDF, ...)</td></tr>
+                                    <tr><td><code>phpunit.xml</code></td><td>إعدادات الاختبارات</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 10: Workflow -->
+                <section id="workflow" class="section-card">
+                    <div class="section-header">
+                        <h2><span class="icon">🔄</span> سير العمل (Workflow) — دورة حياة الطلب</h2>
+                    </div>
+                    <div class="section-body">
+                        <div class="workflow-diagram">
+                            <div class="workflow-step" data-step="1">HTTP Request</div>
+                            <div class="workflow-arrow"><i class="fas fa-arrow-down"></i></div>
+                            <div class="workflow-step" data-step="2">[routes/api.php] <span>تحديد المسار</span></div>
+                            <div class="workflow-arrow"><i class="fas fa-arrow-down"></i></div>
+                            <div class="workflow-step" data-step="3">[Middleware: RBAC] <span>التحقق من الصلاحية</span></div>
+                            <div class="workflow-arrow"><i class="fas fa-arrow-down"></i></div>
+                            <div class="workflow-step" data-step="4">[Http/Controller] <span>استقبال الطلب</span></div>
+                            <div class="workflow-arrow"><i class="fas fa-arrow-down"></i></div>
+                            <div class="workflow-step highlight" data-step="5">[Application/UseCase] <span>تنفيذ منطق العمل</span></div>
+                            <div class="workflow-arrow"><i class="fas fa-arrow-down"></i></div>
+                            <div class="workflow-step" data-step="6">[Domain/Repository Interface] <span>عقد المستودع</span></div>
+                            <div class="workflow-arrow"><i class="fas fa-arrow-down"></i></div>
+                            <div class="workflow-step" data-step="7">[Infrastructure/Repository] <span>التنفيذ الفعلي</span></div>
+                            <div class="workflow-arrow"><i class="fas fa-arrow-down"></i></div>
+                            <div class="workflow-step" data-step="8">[Eloquent Model] <span>التفاعل مع DB</span></div>
+                            <div class="workflow-arrow"><i class="fas fa-arrow-down"></i></div>
+                            <div class="workflow-step" data-step="9">[Database] <span>SQLite</span></div>
+                            <div class="workflow-arrow"><i class="fas fa-arrow-up"></i></div>
+                            <div class="workflow-step highlight" data-step="10">[ActivityLogService] <span>تسجيل النشاط تلقائياً</span></div>
+                            <div class="workflow-arrow"><i class="fas fa-arrow-up"></i></div>
+                            <div class="workflow-step" data-step="11">JSON Response <span>إرجاع النتيجة</span></div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 11: Roles -->
+                <section id="roles" class="section-card">
+                    <div class="section-header">
+                        <h2><span class="icon">👥</span> الأدوار في النظام (Roles)</h2>
+                    </div>
+                    <div class="section-body">
+                        <div class="roles-grid">
+                            <div class="role-card admin">
+                                <i class="fas fa-user-shield"></i>
+                                <h3>Admin</h3>
+                                <p>ادمن النظام — صلاحيات كاملة</p>
+                            </div>
+                            <div class="role-card user">
+                                <i class="fas fa-user-tie"></i>
+                                <h3>Manager</h3>
+                                <p>مدير — جميع الصلاحيات عدا الحذف - محدودة حسب القسم</p>
+                            </div>
+                            <div class="role-card user">
+                                <i class="fas fa-user-tie"></i>
+                                <h3>Employee</h3>
+                                <p>العامل — صلاحيات محدودة حسب القسم</p>
+                            </div>
+                            <div class="role-card collector">
+                                <i class="fas fa-user"></i>
+                                <h3>Collector_Manager</h3>
+                                <p>مدير المأمورين — يتعامل مع المأمورين وحركة الملفات</p>
+                            </div>
+                            <div class="role-card payer">
+                                <i class="fas fa-user"></i>
+                                <h3>tax_payer</h3>
+                                <p>المكلف — يقدم الطلبات ويتابعها</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 12: Packages -->
+                <section id="packages" class="section-card">
+                    <div class="section-header">
+                        <h2><span class="icon">📦</span> الحزم الخارجية الرئيسية</h2>
+                    </div>
+                    <div class="section-body">
+                        <div class="table-responsive">
+                            <table class="styled-table">
+                                <thead>
+                                    <tr>
+                                        <th>الحزمة</th>
+                                        <th>الاستخدام</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr><td><code>laravel/sanctum</code></td><td>المصادقة عبر API Tokens</td></tr>
+                                    <tr><td><code>spatie/laravel-pdf</code></td><td>توليد تقارير PDF</td></tr>
+                                    <tr><td><code>spatie/laravel-activitylog</code></td><td>تسجيل العمليات اليومية التي تتم في النظام [إنشاء - تعديل - حذف]</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+                
+                <footer class="app-footer">
+                    <p>تم التصميم باستخدام تقنيات الويب الحديثة 2026 &copy; نظام خدمات المكلفين الضريبيين</p>
+                </footer>
+            </div>
+        </main>
+    </div>
+
+    <!-- Floating Navigation Arrows -->
+    <div class="floating-nav">
+        <button id="prevSection" class="nav-arrow" title="السابق"><i class="fas fa-arrow-up"></i></button>
+        <button id="nextSection" class="nav-arrow" title="التالي"><i class="fas fa-arrow-down"></i></button>
+    </div>
+
+    <!-- Scripts -->
+    <script src="script.js"></script>
+</body>
+</html>
